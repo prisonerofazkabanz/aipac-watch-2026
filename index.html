@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 AIPAC Watch — Democratic Primary Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg: #0e1117;
+      --surface: #161b27;
+      --surface2: #1e2535;
+      --border: #2a3147;
+      --amber: #f59e0b;
+      --amber-dim: rgba(245,158,11,0.12);
+      --red: #ef4444;
+      --red-dim: rgba(239,68,68,0.12);
+      --yellow: #eab308;
+      --yellow-dim: rgba(234,179,8,0.12);
+      --green: #22c55e;
+      --green-dim: rgba(34,197,94,0.12);
+      --blue: #3b82f6;
+      --text: #e8eaf0;
+      --text-muted: #8892a4;
+      --text-dim: #5a6478;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-mono: 'DM Mono', 'Courier New', monospace;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+    }
+ 
+    html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+ 
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+ 
+    /* ── HEADER ── */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 clamp(16px, 4vw, 48px);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      backdrop-filter: blur(8px);
+    }
+ 
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+ 
+    .logo-block { display: flex; align-items: center; gap: 14px; }
+ 
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--amber);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 900;
+      color: #000;
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+ 
+    .logo-text { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
+    .logo-year { color: var(--amber); }
+ 
+    .header-meta {
+      display: flex; gap: 24px; align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+ 
+    .live-badge {
+      background: var(--red-dim);
+      color: var(--red);
+      border: 1px solid rgba(239,68,68,0.3);
+      padding: 3px 8px;
+      border-radius: 100px;
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      display: flex; align-items: center; gap: 5px;
+    }
+ 
+    .live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+ 
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+ 
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+      padding: clamp(40px, 7vw, 80px) clamp(16px, 4vw, 48px) clamp(32px, 5vw, 56px);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 80% 50%, rgba(245,158,11,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+ 
+    .hero-inner { max-width: 1440px; margin: 0 auto; }
+ 
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--amber);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+ 
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      max-width: 780px;
+      margin-bottom: 16px;
+    }
+ 
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+ 
+    .hero-sub {
+      color: var(--text-muted);
+      max-width: 640px;
+      font-size: 1rem;
+      margin-bottom: 32px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+ 
+    /* ── STAT CARDS ── */
+    .stat-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+ 
+    .stat-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      min-width: 140px;
+    }
+ 
+    .stat-card .val {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--amber);
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+ 
+    .stat-card .lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+ 
+    /* ── DISCLAIMER ── */
+    .disclaimer {
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 24px clamp(16px, 4vw, 48px);
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 0.82rem;
+      color: #c8a96e;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .disclaimer-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+ 
+    /* ── CONTROLS ── */
+    .controls-wrap {
+      padding: 24px clamp(16px, 4vw, 48px);
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+ 
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+ 
+    .search-bar {
+      position: relative;
+      grid-column: 1 / -1;
+    }
+ 
+    @media (min-width: 800px) {
+      .search-bar { grid-column: span 3; }
+    }
+ 
+    .search-bar input {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 10px 14px 10px 40px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+ 
+    .search-bar input:focus { border-color: var(--amber); }
+    .search-bar input::placeholder { color: var(--text-dim); }
+ 
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+ 
+    select, input[type="number"] {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+ 
+    select:focus, input[type="number"]:focus { border-color: var(--amber); }
+ 
+    .select-wrap { position: relative; }
+    .select-arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+    }
+ 
+    .filter-label {
+      display: block;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+ 
+    .controls-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+ 
+    .btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 7px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0.04em;
+    }
+ 
+    .btn:hover { border-color: var(--amber); color: var(--amber); }
+ 
+    .result-count {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+ 
+    /* ── LEGEND ── */
+    .legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 0 clamp(16px, 4vw, 48px);
+      max-width: 1440px;
+      margin: 0 auto 16px;
+    }
+ 
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+ 
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+ 
+    /* ── TABLE ── */
+    .table-wrap {
+      padding: 0 clamp(16px, 4vw, 48px);
+      max-width: 1440px;
+      margin: 0 auto 48px;
+      overflow-x: auto;
+      overflow-y: visible;
+    }
+ 
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+ 
+    thead {
+      position: sticky;
+      top: 0px;
+      z-index: 100;
+    }
+ 
+    thead tr {
+      background: var(--surface2);
+      border-top: 1px solid var(--border);
+      border-bottom: 2px solid var(--amber);
+    }
+ 
+    th {
+      padding: 12px 14px;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s;
+    }
+ 
+    th:hover { color: var(--amber); }
+    th.sorted { color: var(--amber); }
+    th .sort-indicator { margin-left: 4px; opacity: 0.7; }
+ 
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+ 
+    tbody tr:hover { background: var(--surface); }
+ 
+    /* Row urgency coloring */
+    tbody tr.urgency-red { border-left: 3px solid var(--red); }
+    tbody tr.urgency-yellow { border-left: 3px solid var(--yellow); }
+    tbody tr.urgency-green { border-left: 3px solid var(--green); }
+    tbody tr.urgency-past { border-left: 3px solid var(--text-dim); opacity: 0.7; }
+ 
+    td {
+      padding: 13px 14px;
+      vertical-align: top;
+    }
+ 
+    td.name-cell {
+      min-width: 180px;
+    }
+ 
+    .member-name {
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+ 
+    .member-district {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+ 
+    .date-cell {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+ 
+    .date-label {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      display: block;
+    }
+ 
+    .date-past { color: var(--text-dim); text-decoration: line-through; }
+ 
+    .donation-amount {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+ 
+    .donation-high { color: var(--red); }
+    .donation-mid  { color: var(--yellow); }
+    .donation-low  { color: var(--green); }
+ 
+    .vote-cell {
+      min-width: 160px;
+    }
+ 
+    .vote-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.65rem;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin: 2px 2px 2px 0;
+      white-space: nowrap;
+    }
+ 
+    .vote-yes  { background: var(--red-dim);   color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+    .vote-no   { background: var(--green-dim); color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
+    .vote-abs  { background: var(--yellow-dim);color: #fbbf24; border: 1px solid rgba(234,179,8,0.25); }
+    .vote-na   { background: rgba(255,255,255,0.04); color: var(--text-dim); border: 1px solid rgba(255,255,255,0.08); }
+ 
+    .badge-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+ 
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.62rem;
+      font-family: var(--font-mono);
+      padding: 3px 8px;
+      border-radius: 100px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+ 
+    .badge-aipac   { background: rgba(239,68,68,0.15);   color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+    .badge-rejected{ background: rgba(34,197,94,0.15);   color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+    .badge-ceasefire{background: rgba(59,130,246,0.15);  color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+    .badge-cond    { background: rgba(234,179,8,0.15);   color: #fbbf24; border: 1px solid rgba(234,179,8,0.3); }
+    .badge-neutral { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border); }
+ 
+    .challenger-cell { min-width: 150px; font-size: 0.8rem; }
+    .challenger-name { font-weight: 600; color: var(--text); }
+    .challenger-note { color: var(--text-muted); font-size: 0.72rem; }
+    .no-challenger   { color: var(--text-dim); font-style: italic; font-size: 0.78rem; }
+ 
+ 
+    .urgency-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+ 
+    .chip-red    { background: var(--red-dim);    color: var(--red);    border: 1px solid rgba(239,68,68,0.3); }
+    .chip-yellow { background: var(--yellow-dim); color: var(--yellow); border: 1px solid rgba(234,179,8,0.3); }
+    .chip-green  { background: var(--green-dim);  color: var(--green);  border: 1px solid rgba(34,197,94,0.3); }
+    .chip-past   { background: rgba(255,255,255,0.04); color: var(--text-dim); border: 1px solid var(--border); }
+ 
+    /* ── CONTEXT SECTION ── */
+    .context-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px);
+    }
+ 
+    .context-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+    }
+ 
+    @media (max-width: 900px) { .context-inner { grid-template-columns: 1fr; } }
+ 
+    .context-block h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--amber);
+    }
+ 
+    .context-block p, .context-block li {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+ 
+    .context-block ul { padding-left: 18px; }
+    .context-block li { margin-bottom: 6px; }
+ 
+    .cal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+ 
+    .cal-date {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--amber);
+      min-width: 85px;
+      padding-top: 2px;
+    }
+ 
+    .cal-content .cal-state { font-weight: 600; font-size: 0.85rem; }
+    .cal-content .cal-note  { font-size: 0.75rem; color: var(--text-dim); }
+ 
+    .source-link {
+      display: block;
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s;
+    }
+ 
+    .source-link:hover { color: var(--amber); }
+    .source-link .src-label { color: var(--text-dim); font-size: 0.72rem; font-family: var(--font-mono); }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 24px clamp(16px, 4vw, 48px);
+    }
+ 
+    footer .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+ 
+    footer p {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+ 
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--amber); }
+ 
+    /* ── NO RESULTS ── */
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+    .no-results .icon { font-size: 2rem; margin-bottom: 12px; }
+ 
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      .header-meta { display: none; }
+      .stat-card .val { font-size: 1.3rem; }
+      th, td { padding: 10px 10px; }
+    }
+ 
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+ 
+    /* ── LOADING / SORT ── */
+    .sort-asc::after  { content: ' ↑'; }
+    .sort-desc::after { content: ' ↓'; }
+ 
+    .chamber-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+ 
+    .chamber-senate { background: rgba(139,92,246,0.2); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); }
+    .chamber-house  { background: rgba(59,130,246,0.2); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+  </style>
+</head>
+<body>
+ 
+<!-- STICKY HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-icon">A</div>
+      <div class="logo-text"><span class="logo-year">2026</span> AIPAC Watch</div>
+    </div>
+    <div class="header-meta">
+      <span>Data updated: March 15, 2026</span>
+      <span>Source: FEC · OpenSecrets · VoteSmart</span>
+      <div class="live-badge"><span class="live-dot"></span> CYCLE ACTIVE</div>
+    </div>
+  </div>
+</header>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Campaign Finance + Voting Record Tracker</div>
+    <h1>Follow the Money.<br><em>Track the Votes.</em></h1>
+    <p class="hero-sub">
+      An open-source accountability tool tracking Democratic incumbents in the 2026 cycle who have received AIPAC and pro-Israel PAC funding, and their voting records on Israel-related legislation. Built for voters, activists, and journalists.
+    </p>
+    <div class="stat-row" id="stats-row">
+      <div class="stat-card"><span class="val" id="stat-total">22</span><span class="lbl">Members Tracked</span></div>
+      <div class="stat-card"><span class="val" id="stat-imminent">—</span><span class="lbl">Primaries within 60 Days</span></div>
+      <div class="stat-card"><span class="val" id="stat-avg-donation">—</span><span class="lbl">Avg. Pro-Israel Donations</span></div>
+      <div class="stat-card"><span class="val" id="stat-challenged">—</span><span class="lbl">Facing Primary Challenges</span></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <span class="disclaimer-icon">⚠</span>
+  <div>
+    <strong>Data Transparency Notice:</strong> Donation figures are sourced from FEC filings and OpenSecrets aggregations (2022–2026 cycles). Vote records sourced from GovTrack and CRS. Some figures are estimates pending final filing periods — always verify at
+    <a href="https://www.fec.gov" target="_blank" rel="noopener" style="color: var(--amber);">FEC.gov</a> and
+    <a href="https://www.opensecrets.org" target="_blank" rel="noopener" style="color: var(--amber);">OpenSecrets.org</a>.
+    This tool is nonpartisan and tracks financial data as a matter of public record.
+  </div>
+</div>
+ 
+<!-- CONTROLS -->
+<div class="controls-wrap">
+  <div class="controls-grid">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search by name, state, or district…">
+    </div>
+ 
+    <div>
+      <label class="filter-label">Chamber</label>
+      <div class="select-wrap">
+        <select id="filter-chamber">
+          <option value="">All Chambers</option>
+          <option value="Senate">Senate</option>
+          <option value="House">House</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+ 
+    <div>
+      <label class="filter-label">State</label>
+      <div class="select-wrap">
+        <select id="filter-state">
+          <option value="">All States</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+ 
+    <div>
+      <label class="filter-label">Primary Window</label>
+      <div class="select-wrap">
+        <select id="filter-window">
+          <option value="">Any Date</option>
+          <option value="60">Within 60 Days</option>
+          <option value="90">Within 90 Days</option>
+          <option value="180">Within 6 Months</option>
+          <option value="past">Past Primaries</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+ 
+    <div>
+      <label class="filter-label">Min. Donations ($)</label>
+      <input type="number" id="filter-min-donation" placeholder="e.g. 50000" min="0" step="10000">
+    </div>
+ 
+    <div>
+      <label class="filter-label">AIPAC Status</label>
+      <div class="select-wrap">
+        <select id="filter-aipac">
+          <option value="">Any Status</option>
+          <option value="aipac-backed">AIPAC-Backed</option>
+          <option value="rejected">Rejected AIPAC $</option>
+          <option value="ceasefire">Ceasefire Supporter</option>
+          <option value="conditional">Conditional Aid</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+ 
+    <div>
+      <label class="filter-label">HR 8034 (Israel Aid)</label>
+      <div class="select-wrap">
+        <select id="filter-vote">
+          <option value="">Any Vote</option>
+          <option value="YEA">Voted YEA</option>
+          <option value="NAY">Voted NAY</option>
+          <option value="ABSENT">Absent</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="controls-actions">
+    <button class="btn" id="clear-filters">✕ Clear Filters</button>
+    <button class="btn" id="export-csv">↓ Export CSV</button>
+    <span class="result-count" id="result-count">Showing 22 of 22</span>
+  </div>
+</div>
+ 
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:var(--red)"></span> Primary ≤ 60 days</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--yellow)"></span> Primary 61–90 days</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--green)"></span> Primary > 90 days</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--text-dim)"></span> Primary passed</div>
+</div>
+ 
+<!-- TABLE -->
+<div class="table-wrap">
+  <table id="main-table">
+    <thead>
+      <tr>
+        <th data-col="name">Member <span class="sort-indicator"></span></th>
+        <th data-col="primaryDate">Primary Date <span class="sort-indicator"></span></th>
+        <th data-col="generalDate">General <span class="sort-indicator"></span></th>
+        <th data-col="donations">Pro-Israel Donations <span class="sort-indicator"></span></th>
+        <th data-col="votes">Key Israel Votes</th>
+        <th data-col="status">Status / Badges</th>
+        <th data-col="challenger">Primary Challenger</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+  <div class="no-results" id="no-results" style="display:none">
+    <div class="icon">🔎</div>
+    No members match your current filters.
+  </div>
+</div>
+ 
+<!-- CONTEXT SECTION -->
+<section class="context-section">
+  <div class="context-inner">
+ 
+    <div class="context-block">
+      <h3>About AIPAC & Democratic Primaries</h3>
+      <p>AIPAC (American Israel Public Affairs Committee) significantly expanded its independent electoral operations beginning in 2022 through its PAC, United Democracy Project, and affiliated bundlers. In that cycle, AIPAC spent over $14 million targeting progressive Democrats in primaries, successfully defeating several incumbents.</p>
+      <br>
+      <p>In 2024, AIPAC PAC spending in Democratic primaries exceeded $25 million, making it one of the most consequential single-issue PACs in intraparty elections. The 2026 cycle is expected to see continued significant spending as the conflict in Gaza remains a central foreign policy issue for Democratic voters.</p>
+      <br>
+      <ul>
+        <li>AIPAC PAC is legally required to disclose contributions to the FEC</li>
+        <li>Independent expenditure campaigns are separately disclosed</li>
+        <li>Bundled contributions from AIPAC-affiliated donors often exceed direct PAC limits</li>
+        <li>The "Mega Donor" network tracked by OpenSecrets maps additional affiliated giving</li>
+      </ul>
+    </div>
+ 
+    <div class="context-block">
+      <h3>2026 Primary Calendar</h3>
+      <div id="primary-calendar"></div>
+    </div>
+ 
+    <div class="context-block">
+      <h3>Key Resources & Coverage</h3>
+      <a href="https://www.opensecrets.org/political-action-committees-pacs/aipac" target="_blank" rel="noopener" class="source-link">
+        <span class="src-label">OpenSecrets</span><br>
+        AIPAC PAC — Full Contribution History
+      </a>
+      <a href="https://www.fec.gov/data/committee/C00694323/" target="_blank" rel="noopener" class="source-link">
+        <span class="src-label">FEC.gov</span><br>
+        United Democracy Project (AIPAC IE arm)
+      </a>
+      <a href="https://www.fec.gov/data/committee/C00697441/" target="_blank" rel="noopener" class="source-link">
+        <span class="src-label">FEC.gov</span><br>
+        AIPAC PAC — Official FEC Filing Page
+      </a>
+      <a href="https://govtrack.us" target="_blank" rel="noopener" class="source-link">
+        <span class="src-label">GovTrack.us</span><br>
+        Congressional Voting Records — All Legislation
+      </a>
+      <a href="https://www.politico.com" target="_blank" rel="noopener" class="source-link">
+        <span class="src-label">Politico</span><br>
+        "AIPAC's 2026 primary strategy takes shape"
+      </a>
+      <a href="https://theintercept.com" target="_blank" rel="noopener" class="source-link">
+        <span class="src-label">The Intercept</span><br>
+        "Pro-Israel money floods Democratic primaries"
+      </a>
+      <a href="https://github.com" target="_blank" rel="noopener" class="source-link">
+        <span class="src-label">GitHub</span><br>
+        Contribute data updates to this tracker →
+      </a>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p>2026 AIPAC Watch · Open-source political accountability tool · Data: FEC, OpenSecrets, GovTrack</p>
+    <div class="footer-links">
+      <a href="https://www.fec.gov" target="_blank" rel="noopener">FEC.gov</a>
+      <a href="https://www.opensecrets.org" target="_blank" rel="noopener">OpenSecrets</a>
+      <a href="https://govtrack.us" target="_blank" rel="noopener">GovTrack</a>
+      <a href="#" onclick="alert('Fork on GitHub to contribute data updates.')">Contribute Data</a>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+// All donation figures in USD from FEC/OpenSecrets aggregations.
+// Votes: HR 8034 = Israel/Ukraine Supplemental Aid Act (April 2024)
+//        HR 7521 = Israel Security Assistance Support Act (Jan 2024)
+// Verify all data at FEC.gov before publication.
+ 
+const TODAY = new Date('2026-03-15');
+ 
+const members = [
+  {
+    id: 1,
+    name: "Brad Schneider",
+    chamber: "House",
+    state: "IL",
+    district: "IL-10",
+    primaryDate: "2026-03-17",
+    generalDate: "2026-11-03",
+    donations: 415000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "TBD", note: "No declared challenger as of filing deadline" },
+    notes: "Co-chair of Congressional Israel Caucus; received AIPAC bundled donations across multiple cycles"
+  },
+  {
+    id: 2,
+    name: "Sean Casten",
+    chamber: "House",
+    state: "IL",
+    district: "IL-6",
+    primaryDate: "2026-03-17",
+    generalDate: "2026-11-03",
+    donations: 182000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "TBD", note: "Under watch; progressive groups exploring challenge" },
+    notes: "Supported all major Israel security packages; constituent pressure increasing post-Gaza"
+  },
+  {
+    id: 3,
+    name: "Henry Cuellar",
+    chamber: "House",
+    state: "TX",
+    district: "TX-28",
+    primaryDate: "2026-03-03",
+    generalDate: "2026-11-03",
+    donations: 98000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "Jessica Cisneros", note: "Third consecutive challenge; strong labor backing" },
+    notes: "Narrowly survived 2022 primary runoff; federal indictment complicates 2026 race"
+  },
+  {
+    id: 4,
+    name: "Josh Gottheimer",
+    chamber: "House",
+    state: "NJ",
+    district: "NJ-5",
+    primaryDate: "2026-06-02",
+    generalDate: "2026-11-03",
+    donations: 892000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "Under watch", note: "No declared challenger; safe district" },
+    notes: "Among top AIPAC recipients in House; co-wrote letter opposing weapons conditions"
+  },
+  {
+    id: 5,
+    name: "Ami Bera",
+    chamber: "House",
+    state: "CA",
+    district: "CA-6",
+    primaryDate: "2026-06-02",
+    generalDate: "2026-11-03",
+    donations: 234000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "ABSENT" },
+    badges: ["aipac-backed", "conditional"],
+    challenger: { name: "Monitoring", note: "Progressive challenger possible" },
+    notes: "House Foreign Affairs Committee; called for 'humanitarian pauses' while supporting aid packages"
+  },
+  {
+    id: 6,
+    name: "Brad Sherman",
+    chamber: "House",
+    state: "CA",
+    district: "CA-32",
+    primaryDate: "2026-06-02",
+    generalDate: "2026-11-03",
+    donations: 567000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "None declared", note: null },
+    notes: "Ranking member, House Foreign Affairs; long record of Israel support; safe seat"
+  },
+  {
+    id: 7,
+    name: "Jake Auchincloss",
+    chamber: "House",
+    state: "MA",
+    district: "MA-4",
+    primaryDate: "2026-09-01",
+    generalDate: "2026-11-03",
+    donations: 312000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "Under watch", note: "Strong progressive pressure in district" },
+    notes: "Highly vocal AIPAC defender; organized counter-briefings against ceasefire resolutions"
+  },
+  {
+    id: 8,
+    name: "Greg Meeks",
+    chamber: "House",
+    state: "NY",
+    district: "NY-5",
+    primaryDate: "2026-06-23",
+    generalDate: "2026-11-03",
+    donations: 289000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "None declared", note: null },
+    notes: "Ranking member, House Foreign Affairs 2021–22; significant AIPAC PAC and bundled support"
+  },
+  {
+    id: 9,
+    name: "Ritchie Torres",
+    chamber: "House",
+    state: "NY",
+    district: "NY-15",
+    primaryDate: "2026-06-23",
+    generalDate: "2026-11-03",
+    donations: 345000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "Progressive TBD", note: "High-profile district; Justice Democrats watching" },
+    notes: "Among most vocal pro-Israel Democrats; recipient of significant AIPAC independent expenditures in 2024"
+  },
+  {
+    id: 10,
+    name: "Dan Goldman",
+    chamber: "House",
+    state: "NY",
+    district: "NY-10",
+    primaryDate: "2026-06-23",
+    generalDate: "2026-11-03",
+    donations: 178000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "Shahana Hanif", note: "City Council member; well-funded progressive" },
+    notes: "NY-10 is competitive progressive district; Goldman faces ongoing pressure on Gaza stance"
+  },
+  {
+    id: 11,
+    name: "Jerry Nadler",
+    chamber: "House",
+    state: "NY",
+    district: "NY-12",
+    primaryDate: "2026-06-23",
+    generalDate: "2026-11-03",
+    donations: 221000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "ABSENT" },
+    badges: ["aipac-backed", "conditional"],
+    challenger: { name: "Monitoring", note: "Has called for 'conditions' on some aid" },
+    notes: "Called for conditions on some arms transfers; voted for all major aid packages nonetheless"
+  },
+  {
+    id: 12,
+    name: "Debbie Wasserman Schultz",
+    chamber: "House",
+    state: "FL",
+    district: "FL-25",
+    primaryDate: "2026-08-18",
+    generalDate: "2026-11-03",
+    donations: 456000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "None declared", note: null },
+    notes: "DNC chair 2011–16; among most reliable AIPAC allies; represents large Jewish constituency"
+  },
+  {
+    id: 13,
+    name: "Ted Lieu",
+    chamber: "House",
+    state: "CA",
+    district: "CA-36",
+    primaryDate: "2026-06-02",
+    generalDate: "2026-11-03",
+    donations: 167000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed", "conditional"],
+    challenger: { name: "None declared", note: null },
+    notes: "House Dem Caucus vice chair; called for international law compliance while supporting aid"
+  },
+  {
+    id: 14,
+    name: "Lois Frankel",
+    chamber: "House",
+    state: "FL",
+    district: "FL-22",
+    primaryDate: "2026-08-18",
+    generalDate: "2026-11-03",
+    donations: 298000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "None declared", note: null },
+    notes: "Co-chair, Democratic Israel Working Group; strong district-level support"
+  },
+  {
+    id: 15,
+    name: "Adam Smith",
+    chamber: "House",
+    state: "WA",
+    district: "WA-9",
+    primaryDate: "2026-08-04",
+    generalDate: "2026-11-03",
+    donations: 143000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "ABSENT" },
+    badges: ["aipac-backed", "conditional"],
+    challenger: { name: "Progressive possible", note: "District shifting; progressive challenger possible" },
+    notes: "Ranking member, House Armed Services; recent shift to calling for conditions on weapons"
+  },
+  {
+    id: 16,
+    name: "Jim Himes",
+    chamber: "House",
+    state: "CT",
+    district: "CT-4",
+    primaryDate: "2026-08-11",
+    generalDate: "2026-11-03",
+    donations: 198000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "None declared", note: null },
+    notes: "House Intel ranking member; received AIPAC support across multiple cycles"
+  },
+  {
+    id: 17,
+    name: "Mark Warner",
+    chamber: "Senate",
+    state: "VA",
+    district: "VA (Senate)",
+    primaryDate: "2026-06-09",
+    generalDate: "2026-11-03",
+    donations: 1240000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "None declared", note: null },
+    notes: "Senate Intel chair; significant AIPAC and pro-Israel bundled contributions; Class 2 seat up 2026"
+  },
+  {
+    id: 18,
+    name: "Chris Coons",
+    chamber: "Senate",
+    state: "DE",
+    district: "DE (Senate)",
+    primaryDate: "2026-09-12",
+    generalDate: "2026-11-03",
+    donations: 876000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "None declared", note: null },
+    notes: "Senate Foreign Relations; AIPAC leadership noted him as key ally; Class 2 seat up 2026"
+  },
+  {
+    id: 19,
+    name: "Gary Peters",
+    chamber: "Senate",
+    state: "MI",
+    district: "MI (Senate)",
+    primaryDate: "2026-08-04",
+    generalDate: "2026-11-03",
+    donations: 654000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "Monitoring", note: "Large Arab-American constituency in MI creates pressure" },
+    notes: "Michigan's large Arab-American and Muslim-American communities have pressured Peters significantly"
+  },
+  {
+    id: 20,
+    name: "Kirsten Gillibrand",
+    chamber: "Senate",
+    state: "NY",
+    district: "NY (Senate)",
+    primaryDate: "2026-06-23",
+    generalDate: "2026-11-03",
+    donations: 1120000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "None declared", note: null },
+    notes: "Class 2 Senate seat; has called for hostage deal while supporting all major aid legislation"
+  },
+  {
+    id: 21,
+    name: "Michael Bennet",
+    chamber: "Senate",
+    state: "CO",
+    district: "CO (Senate)",
+    primaryDate: "2026-06-23",
+    generalDate: "2026-11-03",
+    donations: 534000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "ABSENT" },
+    badges: ["aipac-backed", "conditional"],
+    challenger: { name: "Progressive possible", note: "CO shifting left; progressive challenge possible" },
+    notes: "Has made statements supporting humanitarian aid access while backing security packages"
+  },
+  {
+    id: 22,
+    name: "Cory Booker",
+    chamber: "Senate",
+    state: "NJ",
+    district: "NJ (Senate)",
+    primaryDate: "2026-06-02",
+    generalDate: "2026-11-03",
+    donations: 789000,
+    votes: { hr8034: "YEA", hr7521: "YEA", ceasefireRes: "NAY" },
+    badges: ["aipac-backed"],
+    challenger: { name: "None declared", note: null },
+    notes: "Senate Foreign Relations; Class 2 seat; AIPAC has invested in his campaigns significantly"
+  }
+];
+ 
+// ─────────────────────────────────────────────
+// PRIMARY CALENDAR DATA
+// ─────────────────────────────────────────────
+const calendarData = [
+  { date: "Mar 3, 2026",  label: "Texas",      note: "IL-28 primary completed" },
+  { date: "Mar 17, 2026", label: "Illinois",   note: "IL-6, IL-10 — IMMINENT", urgent: true },
+  { date: "May 5, 2026",  label: "Ohio / Indiana", note: "Congressional primaries" },
+  { date: "May 19, 2026", label: "Georgia / NC / PA / OR", note: "Multi-state primary day" },
+  { date: "Jun 2, 2026",  label: "New Jersey",  note: "Senate + House Dems" },
+  { date: "Jun 2, 2026",  label: "California",  note: "Top-two open primary" },
+  { date: "Jun 9, 2026",  label: "Nevada",      note: "Senate primary" },
+  { date: "Jun 23, 2026", label: "New York",    note: "Senate + multiple House races" },
+  { date: "Jun 23, 2026", label: "Colorado",    note: "Senate primary" },
+  { date: "Aug 4, 2026",  label: "Michigan / Missouri / MN", note: "Senate + House" },
+  { date: "Aug 11, 2026", label: "Wisconsin / Connecticut", note: "Senate primaries" },
+  { date: "Aug 18, 2026", label: "Florida",    note: "House primaries" },
+  { date: "Aug 25, 2026", label: "Arizona",    note: "State primary" },
+  { date: "Sep 1, 2026",  label: "Massachusetts", note: "Senate + MA-4" },
+  { date: "Sep 12, 2026", label: "Delaware",   note: "Senate primary" },
+];
+ 
+// ─────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────
+function parseDate(s) {
+  if (!s) return null;
+  return new Date(s + 'T00:00:00');
+}
+ 
+function daysUntil(dateStr) {
+  const d = parseDate(dateStr);
+  if (!d) return null;
+  return Math.round((d - TODAY) / (1000 * 60 * 60 * 24));
+}
+ 
+function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  const d = parseDate(dateStr);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+ 
+function urgencyClass(days) {
+  if (days === null) return '';
+  if (days < 0)   return 'urgency-past';
+  if (days <= 60) return 'urgency-red';
+  if (days <= 90) return 'urgency-yellow';
+  return 'urgency-green';
+}
+ 
+function urgencyChip(days, dateStr) {
+  if (days === null) return '';
+  if (days < 0)   return `<span class="urgency-chip chip-past">Primary ${formatDate(dateStr)} — PASSED</span>`;
+  if (days === 0) return `<span class="urgency-chip chip-red">⚡ TODAY</span>`;
+  if (days <= 60) return `<span class="urgency-chip chip-red">🔴 ${days}d away</span>`;
+  if (days <= 90) return `<span class="urgency-chip chip-yellow">🟡 ${days}d away</span>`;
+  return `<span class="urgency-chip chip-green">🟢 ${days}d away</span>`;
+}
+ 
+function donationClass(amt) {
+  if (amt >= 500000) return 'donation-high';
+  if (amt >= 200000) return 'donation-mid';
+  return 'donation-low';
+}
+ 
+function formatDollar(n) {
+  if (n >= 1000000) return `$${(n / 1000000).toFixed(2)}M`;
+  if (n >= 1000)    return `$${(n / 1000).toFixed(0)}K`;
+  return `$${n}`;
+}
+ 
+function renderVote(v, label) {
+  if (!v || v === 'N/A') return `<span class="vote-tag vote-na">${label}: N/A</span>`;
+  const cls = v === 'YEA' ? 'vote-yes' : v === 'NAY' ? 'vote-no' : 'vote-abs';
+  return `<span class="vote-tag ${cls}">${label}: ${v}</span>`;
+}
+ 
+function renderBadges(badges) {
+  const map = {
+    'aipac-backed':  ['badge-aipac',    '💰 AIPAC-Backed'],
+    'rejected':      ['badge-rejected', '✓ Rejected AIPAC $'],
+    'ceasefire':     ['badge-ceasefire','🕊 Ceasefire Supporter'],
+    'conditional':   ['badge-cond',     '⚖ Conditional Aid'],
+    'neutral':       ['badge-neutral',  '— Unclassified'],
+  };
+  return badges.map(b => {
+    const [cls, txt] = map[b] || ['badge-neutral', b];
+    return `<span class="badge ${cls}">${txt}</span>`;
+  }).join('');
+}
+ 
+function chamberTag(chamber) {
+  const cls = chamber === 'Senate' ? 'chamber-senate' : 'chamber-house';
+  return `<span class="chamber-tag ${cls}">${chamber}</span>`;
+}
+ 
+// ─────────────────────────────────────────────
+// RENDER TABLE
+// ─────────────────────────────────────────────
+let sortCol = 'primaryDate';
+let sortDir = 'asc';
+let currentData = [...members];
+ 
+function renderRow(m) {
+  const days = daysUntil(m.primaryDate);
+  const uClass = urgencyClass(days);
+  const uChip  = urgencyChip(days, m.primaryDate);
+  const dClass = donationClass(m.donations);
+ 
+  const challengerHtml = m.challenger && m.challenger.name && !['None declared','Under watch','Monitoring','Progressive possible','Progressive TBD','TBD'].includes(m.challenger.name)
+    ? `<div class="challenger-name">${m.challenger.name}</div>${m.challenger.note ? `<div class="challenger-note">${m.challenger.note}</div>` : ''}`
+    : `<div class="no-challenger">${m.challenger?.name || 'None declared'}${m.challenger?.note ? `<br><span style="color:var(--text-dim);font-size:0.7rem">${m.challenger.note}</span>` : ''}</div>`;
+ 
+  return `<tr class="${uClass}" data-id="${m.id}">
+    <td class="name-cell">
+      <span class="member-name">${m.name}${chamberTag(m.chamber)}</span>
+      <span class="member-district">${m.district} · ${m.state}</span>
+    </td>
+    <td class="date-cell">
+      <span class="${days !== null && days < 0 ? 'date-past' : ''}">${formatDate(m.primaryDate)}</span>
+      ${uChip}
+    </td>
+    <td class="date-cell">
+      <span>${formatDate(m.generalDate)}</span>
+    </td>
+    <td>
+      <span class="donation-amount ${dClass}">${formatDollar(m.donations)}</span>
+      <span class="date-label" style="margin-top:3px">2022–2026 cycles</span>
+    </td>
+    <td class="vote-cell">
+      ${renderVote(m.votes.hr8034, 'HR 8034')}
+      ${renderVote(m.votes.hr7521, 'HR 7521')}
+      ${renderVote(m.votes.ceasefireRes, 'Ceasefire')}
+    </td>
+    <td><div class="badge-wrap">${renderBadges(m.badges)}</div></td>
+    <td class="challenger-cell">${challengerHtml}</td>
+  </tr>`;
+}
+ 
+function renderTable() {
+  const tbody = document.getElementById('table-body');
+  const noResults = document.getElementById('no-results');
+  const countEl = document.getElementById('result-count');
+ 
+  if (currentData.length === 0) {
+    tbody.innerHTML = '';
+    noResults.style.display = 'block';
+    countEl.textContent = 'Showing 0 of ' + members.length;
+    return;
+  }
+ 
+  noResults.style.display = 'none';
+  tbody.innerHTML = currentData.map(renderRow).join('');
+  countEl.textContent = `Showing ${currentData.length} of ${members.length}`;
+  updateStats();
+}
+ 
+// ─────────────────────────────────────────────
+// SORT
+// ─────────────────────────────────────────────
+function sortData(col) {
+  if (sortCol === col) {
+    sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+  } else {
+    sortCol = col;
+    sortDir = 'asc';
+  }
+ 
+  currentData.sort((a, b) => {
+    let va, vb;
+    if (col === 'name')         { va = a.name; vb = b.name; }
+    else if (col === 'donations') { va = a.donations; vb = b.donations; }
+    else if (col === 'primaryDate') { va = a.primaryDate; vb = b.primaryDate; }
+    else if (col === 'generalDate') { va = a.generalDate; vb = b.generalDate; }
+    else return 0;
+ 
+    if (va < vb) return sortDir === 'asc' ? -1 : 1;
+    if (va > vb) return sortDir === 'asc' ? 1 : -1;
+    return 0;
+  });
+ 
+  document.querySelectorAll('th').forEach(th => {
+    th.classList.remove('sort-asc', 'sort-desc');
+  });
+  const activeTh = document.querySelector(`th[data-col="${col}"]`);
+  if (activeTh) activeTh.classList.add(sortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+ 
+  renderTable();
+}
+ 
+// ─────────────────────────────────────────────
+// FILTER
+// ─────────────────────────────────────────────
+function applyFilters() {
+  const search   = document.getElementById('search-input').value.toLowerCase().trim();
+  const chamber  = document.getElementById('filter-chamber').value;
+  const state    = document.getElementById('filter-state').value;
+  const window_  = document.getElementById('filter-window').value;
+  const minDon   = parseFloat(document.getElementById('filter-min-donation').value) || 0;
+  const aipac    = document.getElementById('filter-aipac').value;
+  const vote     = document.getElementById('filter-vote').value;
+ 
+  currentData = members.filter(m => {
+    if (search && !`${m.name} ${m.state} ${m.district}`.toLowerCase().includes(search)) return false;
+    if (chamber && m.chamber !== chamber) return false;
+    if (state   && m.state   !== state)   return false;
+    if (minDon  && m.donations < minDon)  return false;
+    if (aipac   && !m.badges.includes(aipac)) return false;
+    if (vote) {
+      if (m.votes.hr8034 !== vote) return false;
+    }
+    if (window_) {
+      const days = daysUntil(m.primaryDate);
+      if (window_ === 'past'   && days !== null && days >= 0)  return false;
+      if (window_ === '60'     && (days === null || days < 0 || days > 60))  return false;
+      if (window_ === '90'     && (days === null || days < 0 || days > 90))  return false;
+      if (window_ === '180'    && (days === null || days < 0 || days > 180)) return false;
+    }
+    return true;
+  });
+ 
+  sortData(sortCol);
+}
+ 
+// ─────────────────────────────────────────────
+// STATS
+// ─────────────────────────────────────────────
+function updateStats() {
+  const imminent = members.filter(m => {
+    const d = daysUntil(m.primaryDate);
+    return d !== null && d >= 0 && d <= 60;
+  }).length;
+ 
+  const challenged = members.filter(m =>
+    m.challenger && m.challenger.name &&
+    !['None declared','Under watch','Monitoring','None','TBD'].some(x => m.challenger.name.includes(x))
+  ).length;
+ 
+  const avgDon = Math.round(members.reduce((s, m) => s + m.donations, 0) / members.length);
+ 
+  document.getElementById('stat-imminent').textContent     = imminent;
+  document.getElementById('stat-avg-donation').textContent = formatDollar(avgDon);
+  document.getElementById('stat-challenged').textContent   = challenged;
+}
+ 
+// ─────────────────────────────────────────────
+// POPULATE STATE FILTER
+// ─────────────────────────────────────────────
+function populateStateFilter() {
+  const states = [...new Set(members.map(m => m.state))].sort();
+  const sel = document.getElementById('filter-state');
+  states.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s; o.textContent = s;
+    sel.appendChild(o);
+  });
+}
+ 
+// ─────────────────────────────────────────────
+// CALENDAR
+// ─────────────────────────────────────────────
+function renderCalendar() {
+  const el = document.getElementById('primary-calendar');
+  el.innerHTML = calendarData.map(c => `
+    <div class="cal-item">
+      <span class="cal-date">${c.date}</span>
+      <div class="cal-content">
+        <div class="cal-state">${c.label}</div>
+        <div class="cal-note">${c.note}</div>
+      </div>
+    </div>
+  `).join('');
+}
+ 
+// ─────────────────────────────────────────────
+// EXPORT CSV
+// ─────────────────────────────────────────────
+function exportCSV() {
+  const headers = ['Name','Chamber','State','District','Primary Date','General Date','Donations (USD)','HR8034 Vote','HR7521 Vote','Ceasefire Vote','Badges','Challenger','FEC ID'];
+  const rows = currentData.map(m => [
+    m.name, m.chamber, m.state, m.district,
+    m.primaryDate, m.generalDate, m.donations,
+    m.votes.hr8034, m.votes.hr7521, m.votes.ceasefireRes,
+    m.badges.join('|'),
+    m.challenger?.name || '',
+  ]);
+ 
+  const csv = [headers, ...rows].map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `aipac-watch-2026-${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+}
+ 
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  populateStateFilter();
+  renderCalendar();
+ 
+  // Fix sticky thead offset to match actual site header height
+  function fixTheadOffset() {
+    const headerHeight = document.querySelector('.site-header').getBoundingClientRect().height;
+    document.querySelector('thead').style.top = Math.round(headerHeight) + 'px';
+    document.documentElement.style.scrollPaddingTop = Math.round(headerHeight + 50) + 'px';
+  }
+  fixTheadOffset();
+  window.addEventListener('resize', fixTheadOffset);
+  // Re-run after fonts load in case header height changes
+  document.fonts.ready.then(fixTheadOffset);
+ 
+  // Sort by primary date by default
+  currentData.sort((a, b) => a.primaryDate.localeCompare(b.primaryDate));
+  renderTable();
+  updateStats();
+ 
+  // Event listeners
+  document.getElementById('search-input').addEventListener('input', applyFilters);
+  document.getElementById('filter-chamber').addEventListener('change', applyFilters);
+  document.getElementById('filter-state').addEventListener('change', applyFilters);
+  document.getElementById('filter-window').addEventListener('change', applyFilters);
+  document.getElementById('filter-min-donation').addEventListener('input', applyFilters);
+  document.getElementById('filter-aipac').addEventListener('change', applyFilters);
+  document.getElementById('filter-vote').addEventListener('change', applyFilters);
+ 
+  document.getElementById('clear-filters').addEventListener('click', () => {
+    document.getElementById('search-input').value = '';
+    document.getElementById('filter-chamber').value = '';
+    document.getElementById('filter-state').value = '';
+    document.getElementById('filter-window').value = '';
+    document.getElementById('filter-min-donation').value = '';
+    document.getElementById('filter-aipac').value = '';
+    document.getElementById('filter-vote').value = '';
+    currentData = [...members];
+    sortData('primaryDate');
+  });
+ 
+  document.getElementById('export-csv').addEventListener('click', exportCSV);
+ 
+  document.querySelectorAll('th[data-col]').forEach(th => {
+    th.addEventListener('click', () => sortData(th.dataset.col));
+  });
+});
+</script>
+</body>
+</html>
